@@ -20,10 +20,12 @@ Android native system diagnostics application built with Kotlin, Jetpack Compose
 
 ## Build & Test
 
-Ensure `debug.keystore` exists (decode from `debug.keystore.base64` if needed):
+Ensure `debug.keystore` exists (decode from `debug.keystore.base64` or generate one with `keytool` if absent):
 
 ```bash
 base64 -d debug.keystore.base64 > debug.keystore
+# Or if debug.keystore.base64 is absent:
+keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 ```
 
 Run unit and Robolectric tests:
