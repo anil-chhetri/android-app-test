@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">System Info</string>
+    <string name="subtitle_device_summary">%1$s • Android %2$s</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="summary_ram_label">RAM Free</string>
+    <string name="summary_storage_label">Storage Free</string>
+    <string name="summary_battery_label">Battery</string>
+    <string name="summary_network_label">Network</string>
+    <string name="last_updated_format">Updated %1$s</string>
+
+    <string name="filter_all">All</string>
+    <string name="category_device">Device</string>
+    <string name="category_hardware">Hardware</string>
+    <string name="category_system">System</string>
+    <string name="category_sensors">Sensors</string>
+    <string name="category_network">Network</string>
+
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_refreshing">Refreshing…</string>
+    <string name="btn_close">Close</string>
+    <string name="toast_refreshed">Refreshed</string>
+
+    <string name="value_unknown">N/A</string>
+    <string name="value_yes">Yes</string>
+    <string name="value_no">No</string>
+
+    <!-- Device -->
+    <string name="info_device_model">Device Model</string>
+    <string name="info_manufacturer">Manufacturer</string>
+    <string name="info_brand">Brand</string>
+    <string name="info_product_name">Product Name</string>
+    <string name="info_android_version">Android Version</string>
+    <string name="info_api_level">API Level</string>
+    <string name="info_build_id">Build ID</string>
+    <string name="info_device_serial">Device ID / Serial</string>
+
+    <!-- Hardware -->
+    <string name="info_cpu_processor">CPU / Processor</string>
+    <string name="info_cpu_cores">Number of Cores</string>
+    <string name="info_cpu_architecture">CPU Architecture</string>
+    <string name="info_total_ram">Total RAM</string>
+    <string name="info_available_ram">Available RAM</string>
+    <string name="info_internal_storage_total">Internal Storage Total</string>
+    <string name="info_internal_storage_free">Internal Storage Free</string>
+    <string name="info_external_storage">External Storage</string>
+    <string name="info_screen_resolution">Screen Resolution</string>
+    <string name="info_screen_density">Screen Density</string>
+    <string name="info_screen_size">Screen Size</string>
+    <string name="info_battery_level">Battery Level</string>
+    <string name="info_battery_health">Battery Health</string>
+    <string name="info_battery_temperature">Battery Temperature</string>
+    <string name="info_charging_status">Charging Status</string>
+
+    <!-- System -->
+    <string name="info_kernel_version">Kernel Version</string>
+    <string name="info_bootloader_version">Bootloader Version</string>
+    <string name="info_uptime">Uptime</string>
+    <string name="info_timezone">Timezone</string>
+    <string name="info_language_locale">Language / Locale</string>
+    <string name="info_ip_address">IP Address</string>
+    <string name="info_mac_address">MAC Address (Wi-Fi)</string>
+    <string name="info_bluetooth_status">Bluetooth Status</string>
+
+    <!-- Sensors -->
+    <string name="info_sensor_accelerometer">Accelerometer</string>
+    <string name="info_sensor_gyroscope">Gyroscope</string>
+    <string name="info_sensor_proximity">Proximity</string>
+    <string name="info_sensor_light">Light Sensor</string>
+    <string name="info_sensor_magnetometer">Magnetometer</string>
+    <string name="info_sensor_barometer">Barometer</string>
+    <string name="info_sensor_step_counter">Step Counter</string>
+
+    <!-- Network -->
+    <string name="info_network_type">Network Type</string>
+    <string name="info_carrier_name">Carrier Name</string>
+    <string name="info_sim_status">SIM Status</string>
+
+    <!-- Accessibility & Empty States -->
+    <string name="cd_category_icon">%1$s section</string>
+    <string name="cd_refresh_icon">Refresh system information</string>
+    <string name="cd_close_icon">Close application</string>
+    <string name="empty_state_title">No diagnostics loaded</string>
+    <string name="empty_state_subtitle">Tap Refresh to inspect device telemetry</string>
+</resources>

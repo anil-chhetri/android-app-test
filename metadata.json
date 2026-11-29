@@ -1,0 +1,6 @@
+{
+  "name": "System Info",
+  "description": "Android hardware, device, system, sensor, and network diagnostics viewer with live refresh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
