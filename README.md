@@ -46,3 +46,26 @@ The generated APK is located at `app/build/outputs/apk/debug/app-debug.apk`. Eve
 
 1. Download `SystemInfo-v1.0.apk` from the GitHub Actions workflow artifacts (or copy `app/build/outputs/apk/debug/app-debug.apk`).
 2. Transfer the APK to an Android 7.0+ (API 24+) device and open it to install (or run `adb install -r SystemInfo-v1.0.apk`).
+
+## Things to Remember When Creating an APK
+
+When building or setting up CI/CD for an Android project generated in this environment, keep these pitfalls and solutions in mind:
+
+1. **Use JDK 21 in Local & CI Environments**
+   - *Issue encountered:* `:app:testDebugUnitTest` failed in GitHub Actions with `java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170` when running under JDK 17.
+   - *Why & Fix:* The project uses AGP 9.1 / Gradle 9.3.1 and Robolectric tests configured at `sdk = [36]` (Android 16), which requires **JDK 21** (even though app bytecode still targets Java 11 compatibility). Always configure CI (`actions/setup-java`) with `java-version: "21"`.
+
+2. **Ensure `debug.keystore` Exists Before `assembleDebug`**
+   - *Issue encountered:* `:app:validateSigningDebug` failed in CI because `debug.keystore` is listed in `.gitignore` and `debug.keystore.base64` may not be present in the pushed repository.
+   - *Why & Fix:* `app/build.gradle.kts` signs debug builds using `${rootDir}/debug.keystore` (`alias = androiddebugkey`, `storePassword/keyPassword = android`). Decode `debug.keystore.base64` when present, or generate a matching `debug.keystore` via `keytool` in CI before running `assembleDebug`.
+
+3. **Use `gradle` (Version 9.3.1) Instead of `./gradlew`**
+   - This repository includes `gradle/wrapper/gradle-wrapper.properties` (`gradle-9.3.1-bin.zip`) without a checked-in `gradlew` script, so local builds and CI workflows should invoke `gradle` directly (e.g., via `gradle/actions/setup-gradle` with `gradle-version: "9.3.1"`).
+
+4. **Debug Sideloading vs. Play Store Release Signing**
+   - `assembleDebug` creates a universal APK (`minSdk = 24`, Android 7.0+) suitable for testing and sideloading across ARM64, ARM32, and x86/x86_64 devices.
+   - If a temporary `debug.keystore` is generated per CI run, its signing certificate changes between builds—meaning you may need to uninstall the older APK before installing a newer CI artifact on the same device. For consistent upgrades or Google Play distribution, provide a persistent release keystore via `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD` and build with `assembleRelease` or `bundleRelease`.
+
+5. **Guard Restricted System APIs for Cross-Device Compatibility**
+   - Identifiers such as `Build.getSerial()` and Wi-Fi MAC addresses are restricted on modern Android versions, and sensors vary by device. Always check permissions/OS versions and wrap queries safely with `"N/A"` fallbacks so the APK runs reliably without crashing across Android 7.0–16.
+
