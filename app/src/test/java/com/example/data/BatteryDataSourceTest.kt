@@ -45,6 +45,7 @@ class BatteryDataSourceTest {
         putExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_CHARGING)
         putExtra(BatteryManager.EXTRA_PLUGGED, BatteryManager.BATTERY_PLUGGED_AC)
       }
+    @Suppress("DEPRECATION")
     context.sendStickyBroadcast(intent)
 
     val dataSource = BatteryDataSourceImpl(context)

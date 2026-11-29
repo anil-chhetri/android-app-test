@@ -34,7 +34,7 @@ class SystemOsDataSourceImpl : SystemOsDataSource {
 
   private fun readTimezone(): String {
     val tz = TimeZone.getDefault()
-    val id = tz.id?.takeIf { it.isNotBlank() } ?: return Constants.UNKNOWN_VALUE
+    val id = tz.id.takeIf { it.isNotBlank() } ?: return Constants.UNKNOWN_VALUE
     val offsetHours = tz.rawOffset / (1000 * 60 * 60)
     val sign = if (offsetHours >= 0) "+" else ""
     return "$id (UTC$sign$offsetHours)"

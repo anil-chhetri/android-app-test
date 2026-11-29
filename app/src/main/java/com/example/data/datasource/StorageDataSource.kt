@@ -3,7 +3,6 @@ package com.example.data.datasource
 import android.content.Context
 import android.os.Environment
 import android.os.StatFs
-import androidx.core.content.ContextCompat
 import java.io.File
 
 data class StorageInfoData(
@@ -37,7 +36,7 @@ class StorageDataSourceImpl(
     if (Environment.getExternalStorageState() != Environment.MEDIA_MOUNTED) {
       return null
     }
-    val dirs = ContextCompat.getExternalFilesDirs(context, null)
+    val dirs = context.getExternalFilesDirs(null)
     val removable = dirs.drop(1).firstOrNull { it != null && it.exists() }
     if (removable != null) return removable
     return if (!Environment.isExternalStorageEmulated()) {
